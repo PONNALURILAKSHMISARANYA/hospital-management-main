@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  backend:
+    build: ./hospital-backend-main
+    container_name: hospital-backend-main
+    ports:
+      - "8081:8081"
+
+  frontend:
+    build: ./hospital-frontend-main
+    container_name: hospital-frontend-main
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8081
+    depends_on:
+      - backend
